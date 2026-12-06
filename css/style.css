@@ -1,0 +1,54 @@
+:root{--wall:#f1efe9;--ink:#16130f;--soft:#5b564d;--r1:#e8368f;--r2:#2641d9;--r3:#f5c518;--r4:#12a37f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--wall:#1b1915;--ink:#f1efe9;--soft:#b3ad9f}}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 1.05rem/1.6 "Spectral",Georgia,serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+
+/* Menú / plano */
+.map{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;align-items:center;padding:10px 16px;background:var(--wall);border-bottom:2px solid var(--ink)}
+.map b{margin-right:auto;font:800 .95rem "Bricolage Grotesque",sans-serif}
+.map span{display:flex;gap:6px}
+.map a{display:grid;place-items:center;width:34px;height:26px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font:800 .8rem "Bricolage Grotesque",sans-serif}
+.map a:nth-child(1){background:var(--r1)}.map a:nth-child(2){background:var(--r2);color:#fff}.map a:nth-child(3){background:var(--r3);color:#16130f}.map a:nth-child(4){background:var(--r4)}
+.map a:focus-visible,.frame:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* Entrada */
+.door{min-height:88vh;display:grid;align-content:center;padding:6vw}
+.door h1{font-weight:800;font-size:clamp(3.4rem,15vw,12rem);line-height:.85;letter-spacing:-.05em;margin:0}
+.door h1 span{display:block}
+.door h1 .o{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--r1);margin-left:.1em}
+.door h1 .o+.o{background:var(--r2);margin-left:-.2em;mix-blend-mode:multiply}
+.door p{max-width:34ch;margin:2rem 0 1.4rem;color:var(--soft);font-style:italic;font-size:1.25rem}
+.btn{display:inline-block;width:max-content;padding:.8rem 1.4rem;background:var(--ink);color:var(--wall);font:800 1rem "Bricolage Grotesque",sans-serif;text-decoration:none;border:0;cursor:pointer}
+
+/* Salas */
+.sala{padding:12vw 6vw 10vw;color:#16130f}
+.sala:nth-of-type(1){background:var(--r1)}.sala:nth-of-type(2){background:var(--r2);color:#fff}.sala:nth-of-type(3){background:var(--r3)}.sala:nth-of-type(4){background:var(--r4)}
+.sala h2{font-weight:800;font-size:clamp(2.4rem,9vw,6.5rem);line-height:.9;letter-spacing:-.04em;margin:0 0 .6rem}
+.sala>p{max-width:46ch;margin:0 0 3rem;font-size:1.15rem}
+.wall{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,64px);align-items:flex-end}
+.piece{width:min(100%,300px)}
+.piece:nth-child(2){margin-bottom:5vw}
+.piece:nth-child(3){width:min(100%,380px)}
+.frame{display:block;width:100%;padding:14px;background:#fff;border:0;cursor:pointer;box-shadow:10px 10px 0 rgba(22,19,15,.9);transition:transform .2s}
+.frame:hover{transform:translate(-4px,-4px)}
+.frame svg,.frame img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.tag{margin-top:22px;font-size:.9rem;line-height:1.35}
+.tag b{display:block;font:800 1rem "Bricolage Grotesque",sans-serif}
+
+/* Salida */
+.exit{padding:12vw 6vw;text-align:center}
+.exit h2{font-weight:800;font-size:clamp(2rem,7vw,4.5rem);letter-spacing:-.04em;line-height:1;margin:0 0 1rem}
+.exit p{color:var(--soft);font-style:italic}
+
+/* Cartela */
+dialog{border:3px solid var(--ink);background:var(--wall);color:var(--ink);padding:0;width:min(92vw,620px);max-height:88vh;overflow:auto}
+dialog::backdrop{background:rgba(22,19,15,.7)}
+.plaque svg,.plaque img{width:100%;height:auto;display:block;background:#fff;padding:18px;max-height:60vh;object-fit:contain}
+.plaque div{padding:22px}
+.plaque h3{margin:0 0 .2rem;font-size:1.9rem;letter-spacing:-.03em;line-height:1}
+.plaque small{display:block;margin-bottom:1rem;color:var(--soft);font-style:italic}
+.plaque .btn{margin-top:1.2rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame{transition:none}}

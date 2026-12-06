@@ -1,0 +1,9 @@
+Pon aquí tus imágenes, dentro de la carpeta de cada sala:
+
+  images/sala1/obra1.jpg, obra2.jpg, obra3.jpg
+  images/sala2/obra1.jpg, obra2.jpg, obra3.jpg
+  images/sala3/obra1.jpg, obra2.jpg, obra3.jpg
+  images/sala4/obra1.jpg, obra2.jpg, obra3.jpg
+
+Si usas otro nombre o formato (png, webp), cambia la ruta en js/data.js.
+Recomendado: formato vertical 4:5 (por ejemplo 1200 x 1500 px) y menos de 500 KB cada una.
